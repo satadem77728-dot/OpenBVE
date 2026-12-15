@@ -12,20 +12,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup .NET 8
+      - name: Rapikan Lokasi File & Update Target Android 10
+        run: |
+          for f in default.frag default.vert shadow_depth.vert shadow_depth.frag line.vert line.frag rectangle.vert rectangle.frag text.vert picking.frag; do
+            [ -f "$f" ] && mv -f "$f" "assets/Shaders/$f"
+          done
+          [ -f "Camera.cs" ] && mv -f "Camera.cs" "source/LibRender2/Camera/Camera.cs"
+          for f in MainLoop.cs GameWindow.cs Program.cs; do
+            [ -f "$f" ] && mv -f "$f" "source/OpenBVE/System/$f"
+          done
+          [ -f "FileSystem.cs" ] && mv -f "FileSystem.cs" "source/OpenBveApi/System/FileSystem.cs"
+          sed -i 's/net8.0-android/net10.0-android/g' OpenBveAndroid.csproj
+
+      - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '8.0.x'
+          dotnet-version: '10.0.x'
 
       - name: Install .NET Android Workload
         run: dotnet workload install android
 
       - name: Build APK
-        run: dotnet publish OpenBveAndroid.csproj -c Release -f net8.0-android
+        run: dotnet publish OpenBveAndroid.csproj -c Release -f net10.0-android
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: OpenBVE-Realistic-APK
-          path: bin/Release/net8.0-android/publish/*-Signed.apk
-          
+          path: bin/Release/net10.0-android/publish/*-Signed.apk
