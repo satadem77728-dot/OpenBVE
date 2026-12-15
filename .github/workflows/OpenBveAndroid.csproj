@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>24</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.openbve.android.realistic</ApplicationId>
+    <ApplicationVersion>1</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0-Realistic</ApplicationDisplayVersion>
+    <DefineConstants>$(DefineConstants);ANDROID</DefineConstants>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="MainActivity.cs" />
+    <Compile Include="source\OpenBVE\**\*.cs" Exclude="source\OpenBVE\obj\**;source\OpenBVE\bin\**;source\OpenBVE\UserInterface\form*.cs" />
+    <Compile Include="source\OpenBveApi\**\*.cs" Exclude="source\OpenBveApi\obj\**;source\OpenBveApi\bin\**" />
+    <Compile Include="source\LibRender2\**\*.cs" Exclude="source\LibRender2\obj\**;source\LibRender2\bin\**" />
+    <Compile Include="source\TrainManager\**\*.cs" Exclude="source\TrainManager\obj\**;source\TrainManager\bin\**" />
+    <Compile Include="source\RouteManager2\**\*.cs" Exclude="source\RouteManager2\obj\**;source\RouteManager2\bin\**" />
+    <Compile Include="source\SoundManager\**\*.cs" Exclude="source\SoundManager\obj\**;source\SoundManager\bin\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AndroidAsset Include="assets\**\*.*" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenTK" Version="3.3.3" />
+    <PackageReference Include="System.Drawing.Common" Version="8.0.0" />
+  </ItemGroup>
+</Project>
