@@ -12,7 +12,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Rapikan Lokasi File & Update Target Android 10
+      - name: Rapikan Lokasi File & Perbaiki Referensi Android
         run: |
           for f in default.frag default.vert shadow_depth.vert shadow_depth.frag line.vert line.frag rectangle.vert rectangle.frag text.vert picking.frag; do
             [ -f "$f" ] && mv -f "$f" "assets/Shaders/$f"
@@ -23,6 +23,7 @@ jobs:
           done
           [ -f "FileSystem.cs" ] && mv -f "FileSystem.cs" "source/OpenBveApi/System/FileSystem.cs"
           sed -i 's/net8.0-android/net10.0-android/g' OpenBveAndroid.csproj
+          sed -i 's|<PackageReference Include="OpenTK" Version="3.3.3" />|<PackageReference Include="OpenTK.NETCore" Version="1.1.2749.6433" />\n    <PackageReference Include="System.Resources.Extensions" Version="10.0.0" />|g' OpenBveAndroid.csproj
 
       - name: Setup .NET 10
         uses: actions/setup-dotnet@v4
